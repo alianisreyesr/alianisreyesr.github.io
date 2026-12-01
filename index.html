@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alianis Reyes Reyes — Data, AI &amp; Quality Systems Engineering Portfolio</title>
+  <meta name="description" content="Interactive portfolio hub of Alianis Reyes Reyes: 10 live systems across GxP/CSV Quality Systems, AI Evaluation, Security Operations, and Data Engineering (synthetic data)." />
+  <style>
+    :root {
+      --bg: #080d17;
+      --bg-elev: #0f172a;
+      --bg-card: #111c33;
+      --bg-card-hover: #162340;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(56, 189, 248, 0.35);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-soft: #cbd5e1;
+      --emerald: #10b981;
+      --emerald-bg: rgba(16, 185, 129, 0.14);
+      --sky: #38bdf8;
+      --sky-bg: rgba(56, 189, 248, 0.12);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --radius: 14px;
+      --shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.75);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif; line-height: 1.55; }
+    a { color: var(--sky); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(900px 420px at 15% -5%, rgba(16, 185, 129, 0.12), transparent 60%),
+        radial-gradient(800px 400px at 88% 0%, rgba(56, 189, 248, 0.12), transparent 60%);
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 36px 24px 64px;
+    }
+
+    header.hero {
+      background: linear-gradient(145deg, rgba(17, 28, 51, 0.92), rgba(11, 18, 32, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--emerald);
+      background: var(--emerald-bg);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.75rem, 3vw, 2.45rem);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--text-soft);
+      max-width: 720px;
+      font-size: 1.02rem;
+    }
+
+    .hero-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text);
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+      cursor: pointer;
+    }
+    .btn:hover {
+      text-decoration: none;
+      transform: translateY(-1px);
+      border-color: var(--border-strong);
+      background: rgba(30, 41, 59, 0.9);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #0ea5e9);
+      border-color: rgba(56, 189, 248, 0.6);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #0369a1, #0284c7);
+      border-color: #7dd3fc;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .stat-card {
+      background: rgba(8, 13, 23, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .stat-value {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab {
+      background: var(--bg-elev);
+      color: var(--text-soft);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab:hover { border-color: var(--border-strong); color: #fff; }
+    .tab.active {
+      background: var(--sky-bg);
+      color: var(--sky);
+      border-color: rgba(56, 189, 248, 0.55);
+    }
+
+    .search-wrap {
+      position: relative;
+      min-width: 260px;
+      flex: 0 1 320px;
+    }
+    .search-input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text);
+      font-size: 0.9rem;
+      outline: none;
+    }
+    .search-input:focus {
+      border-color: var(--sky);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+      background: var(--bg-card-hover);
+    }
+
+    .card-media {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: #070b14;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+    .card:hover .card-media img { transform: scale(1.02); }
+
+    .badge-row {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .pill-flagship {
+      background: rgba(16, 185, 129, 0.88);
+      color: #042f2e;
+    }
+    .pill-domain {
+      background: rgba(15, 23, 42, 0.85);
+      color: var(--text-soft);
+    }
+    .pill-release {
+      background: rgba(2, 132, 199, 0.88);
+      color: #fff;
+    }
+
+    .card-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 12px;
+    }
+
+    .card-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .card h2 {
+      margin: 0;
+      font-size: 1.12rem;
+      line-height: 1.3;
+    }
+    .card h2 a { color: var(--text); }
+    .card h2 a:hover { color: var(--sky); }
+
+    .card-desc {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-soft);
+    }
+
+    .proves {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      background: rgba(8, 13, 23, 0.45);
+      border-left: 3px solid var(--emerald);
+      padding: 8px 10px;
+      border-radius: 0 8px 8px 0;
+    }
+    .proves strong { color: var(--text); }
+
+    .stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+    }
+    .tech {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(148, 163, 184, 0.1);
+      color: var(--text-soft);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .card-actions .btn {
+      padding: 7px 12px;
+      font-size: 0.82rem;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      background: var(--bg-elev);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+      display: none;
+    }
+
+    footer {
+      margin-top: 44px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    .notice {
+      background: var(--amber-bg);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      color: #fde68a;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.84rem;
+      margin-top: 18px;
+    }
+
+    @media (max-width: 640px) {
+      .projects-grid { grid-template-columns: 1fr; }
+      header.hero { padding: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="backdrop"></div>
+  <main class="container">
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <span class="eyebrow">Live Engineering Portfolio Hub · 10 Systems</span>
+          <h1>Alianis Reyes Reyes</h1>
+          <p class="subtitle">
+            Data, AI &amp; Quality Systems Engineer (B.S.B.A. Information Systems, Dec 2026 · Puerto Rico).
+            Tested Python &amp; SQL pipelines, FastAPI backends, React/TypeScript interfaces, ALCOA+/CSV workflows, and measurable AI evaluation.
+          </p>
+        </div>
+        <div class="hero-links">
+          <a class="btn btn-primary" href="https://github.com/alianisreyesr" target="_blank" rel="noopener">GitHub Profile ↗</a>
+          <a class="btn" href="https://www.linkedin.com/in/alianis-reyes-reyes/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="btn" href="https://github.com/users/alianisreyesr/projects/3" target="_blank" rel="noopener">Project #3 Roadmap ↗</a>
+          <a class="btn" href="https://poplme.co/hash/aJvjFE0Z/1/es" target="_blank" rel="noopener">Digital Card ↗</a>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value">10 / 10</div>
+          <div class="stat-label">Live interactive demos deployed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">CI · CodeQL</div>
+          <div class="stat-label">Automated tests, SAST &amp; secret scan</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">Full-Stack</div>
+          <div class="stat-label">FastAPI · React · DuckDB · Docker</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">GxP &amp; AI</div>
+          <div class="stat-label">21 CFR Part 11 · ALCOA+ · RAG Eval</div>
+        </div>
+      </div>
+
+      <div class="notice">
+        <strong>Synthetic Data Boundary:</strong> Every system and demo dataset is 100% fictional/synthetic for architectural demonstration and portfolio review — not validated software for regulated production decisions.
+      </div>
+    </header>
+
+    <section class="controls" aria-label="Filter projects">
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-filter="all" type="button">All Systems (10)</button>
+        <button class="tab" data-filter="flagship" type="button">Flagship (4)</button>
+        <button class="tab" data-filter="gxp" type="button">GxP &amp; Quality Systems (6)</button>
+        <button class="tab" data-filter="ai" type="button">AI &amp; Security (2)</button>
+        <button class="tab" data-filter="data" type="button">Data &amp; Service Ops (3)</button>
+      </div>
+      <div class="search-wrap">
+        <input id="searchInput" class="search-input" type="search" placeholder="Filter by title, FastAPI, DuckDB, ALCOA+..." aria-label="Search projects" />
+      </div>
+    </section>
+
+    <section id="projectsGrid" class="projects-grid" aria-live="polite"></section>
+    <div id="emptyState" class="empty-state">No projects match that filter. Try clearing the search box or switching category tabs.</div>
+
+    <footer>
+      <div>Built by <strong>Alianis Reyes Reyes</strong> · Source &amp; release notes on <a href="https://github.com/alianisreyesr" target="_blank" rel="noopener">github.com/alianisreyesr</a></div>
+      <div>All repositories include CI, CodeQL, Dependabot, Security &amp; Case Studies</div>
+    </footer>
+  </main>
+
+  <script>
+    const PROJECTS = [
+      {
+        repo: "quality-deviation-risk-monitor",
+        title: "Quality Deviation Risk Monitor",
+        release: "v1.5.0",
+        flagship: true,
+        categories: ["flagship", "gxp"],
+        domain: "GxP · CAPA · Risk Scoring",
+        demoUrl: "https://quality-deviation-risk-monitor.vercel.app/",
+        secondaryDemoUrl: "https://alianisreyesr.github.io/quality-deviation-risk-monitor/",
+        secondaryDemoLabel: "Static Demo",
+        image: "https://raw.githubusercontent.com/alianisreyesr/quality-deviation-risk-monitor/main/docs/assets/dashboard.png",
+        description: "Full-stack deviation and CAPA prioritization platform with explainable rule-based scoring, aging analytics, and append-only audit trail.",
+        proves: "Production-minded full-stack deployment (Vercel + Render API), SQL transformations, and transparent risk scoring.",
+        stack: ["Python", "FastAPI", "React", "SQLite", "Vercel + Render"]
+      },
+      {
+        repo: "gxp-change-control",
+        title: "GxP Change Control Tracker",
+        release: "v1.0.0",
+        flagship: true,
+        categories: ["flagship", "gxp"],
+        domain: "GxP · Change Workflow",
+        demoUrl: "https://alianisreyesr.github.io/gxp-change-control/",
+        image: "https://raw.githubusercontent.com/alianisreyesr/gxp-change-control/main/docs/assets/dashboard.png",
+        description: "Controlled GxP software-change engine enforcing impact assessment, role-aware approvals, post-change verification, and UTC activity history.",
+        proves: "Server-enforced workflow state machine, JSON Schema contracts, and validation discipline.",
+        stack: ["Python", "FastAPI", "React 19", "TypeScript", "SQLite"]
+      },
+      {
+        repo: "ai-document-intelligence-evaluator",
+        title: "AI Document Intelligence Evaluator",
+        release: "v0.1.0",
+        flagship: true,
+        categories: ["flagship", "ai"],
+        domain: "AI Evaluation · RAG",
+        demoUrl: "https://alianisreyesr.github.io/ai-document-intelligence-evaluator/",
+        image: "https://raw.githubusercontent.com/alianisreyesr/ai-document-intelligence-evaluator/main/docs/assets/ai-quality-dashboard.png",
+        description: "Provider-neutral evaluation harness measuring citation validity, recall@k, MRR, groundedness, latency, cost, and human-review routing.",
+        proves: "Rigorous LLM/RAG evaluation metrics, 90%+ coverage quality gate, mypy typing, and reproducible HTML/JSON reports.",
+        stack: ["Python", "FastAPI", "Streamlit", "RAG Eval", "Pytest"]
+      },
+      {
+        repo: "ai-security-analyst",
+        title: "AI Security Analyst",
+        release: "v1.0.0",
+        flagship: true,
+        categories: ["flagship", "ai"],
+        domain: "SecOps · MITRE ATT&CK",
+        demoUrl: "https://alianisreyesr.github.io/ai-security-analyst/",
+        image: "https://raw.githubusercontent.com/alianisreyesr/ai-security-analyst/main/docs/assets/overview.png",
+        description: "Explainable security operations workspace ingesting heterogeneous logs with deterministic 0–100 risk scoring, MITRE ATT&CK mapping, and bounded AI summaries.",
+        proves: "Deterministic detection rules paired with schema-validated, optional AI narrative summaries.",
+        stack: ["Python", "FastAPI", "React 19", "PostgreSQL", "MITRE ATT&CK"]
+      },
+      {
+        repo: "csv-evidence-tracker",
+        title: "CSV Evidence Tracker",
+        release: "v1.1.0",
+        flagship: false,
+        categories: ["gxp"],
+        domain: "CSV · 21 CFR Part 11",
+        demoUrl: "https://alianisreyesr.github.io/csv-evidence-tracker/",
+        image: "https://raw.githubusercontent.com/alianisreyesr/csv-evidence-tracker/main/docs/assets/dashboard.png",
+        description: "Computer System Validation workspace with Requirements Traceability Matrix (RTM), IQ/OQ/PQ executions, JWT RBAC, and deviation tracking.",
+        proves: "Role-based access control (Analyst / QA Reviewer / Admin) mapped to ALCOA+ and Part 11 concepts.",
+        stack: ["FastAPI", "React", "JWT RBAC", "SQLite", "Docker"]
+      },
+      {
+        repo: "gxp-batch-data-pipeline",
+        title: "GxP Batch Data Pipeline",
+        release: "v1.0.0",
+        flagship: false,
+        categories: ["gxp", "data"],
+        domain: "Data Engineering · ALCOA+",
+        demoUrl: "https://alianisreyesr.github.io/gxp-batch-data-pipeline/",
+        image: "https://raw.githubusercontent.com/alianisreyesr/gxp-batch-data-pipeline/main/docs/assets/pipeline-overview.png",
+        description: "Pharmaceutical batch-manufacturing telemetry pipeline built with DuckDB, dbt models, automated SQL quality gates, and SHA-256 run manifests.",
+        proves: "Deterministic ETL/ELT batch telemetry, OOS alerting, and verifiable CI evidence artifacts.",
+        stack: ["Python", "DuckDB", "dbt", "SQL", "ALCOA+"]
+      },
+      {
+        repo: "data-integrity-case-file",
+        title: "Data Integrity Case File",
+        release: "v1.0.0",
+        flagship: false,
+        categories: ["gxp"],
+        domain: "ALCOA+ · Investigations",
+        demoUrl: "https://alianisreyesr.github.io/data-integrity-case-file/",
+        image: "https://raw.githubusercontent.com/alianisreyesr/data-integrity-case-file/main/docs/assets/dashboard.png",
+        description: "Structured investigation ledger for ALCOA+ gap analysis, evidence linking, CAPA formulation, and optional local Ollama AI triage.",
+        proves: "Local-first AI triage with mandatory human review, rate limiting, API-key boundaries, and WAL SQLite.",
+        stack: ["FastAPI", "React 18", "SQLite WAL", "Ollama", "Docker"]
+      },
+      {
+        repo: "csa-assurance-planner",
+        title: "CSA Assurance Planner",
+        release: "v1.0.0",
+        flagship: false,
+        categories: ["gxp"],
+        domain: "FDA CSA · GAMP 5",
+        demoUrl: "https://alianisreyesr.github.io/csa-assurance-planner/",
+        image: "https://raw.githubusercontent.com/alianisreyesr/csa-assurance-planner/main/docs/assets/dashboard.png",
+        description: "Risk-based Computer Software Assurance planner aligning requirement risk and GAMP 5 categories with unscripted/scripted testing rigor.",
+        proves: "Advisory consistency rules that surface risk mismatches while keeping final judgment with QA assessors.",
+        stack: ["FastAPI", "React", "TypeScript", "SQLite", "FDA CSA"]
+      },
+      {
+        repo: "retail-operations-data-platform",
+        title: "Retail Operations Data Platform",
+        release: "v0.1.0",
+        flagship: false,
+        categories: ["data"],
+        domain: "Analytics Engineering",
+        demoUrl: "https://alianisreyesr.github.io/retail-operations-data-platform/",
+        image: "https://raw.githubusercontent.com/alianisreyesr/retail-operations-data-platform/main/docs/assets/operations-dashboard.png",
+        description: "End-to-end retail analytics pipeline using DuckDB star-schema modeling, automated SQL quality checks, and inventory KPI dashboards.",
+        proves: "Dimensional modeling, deterministic metric definitions, and executive decision support.",
+        stack: ["Python", "DuckDB", "SQL", "Streamlit", "ETL"]
+      },
+      {
+        repo: "service-operations-command-center",
+        title: "Service Operations Command Center",
+        release: "v0.1.0",
+        flagship: false,
+        categories: ["data"],
+        domain: "Backend · SLA Operations",
+        demoUrl: "https://alianisreyesr.github.io/service-operations-command-center/",
+        image: "https://raw.githubusercontent.com/alianisreyesr/service-operations-command-center/main/docs/assets/command-center.png",
+        description: "Service operations API and Streamlit command center handling incident intake, severity-based SLA timers, transitions, and audit logs.",
+        proves: "Clean REST pagination, controlled incident lifecycle transitions, and live operational SLA metrics.",
+        stack: ["Python", "FastAPI", "Streamlit", "Docker", "REST API"]
+      }
+    ];
+
+    const grid = document.getElementById("projectsGrid");
+    const emptyState = document.getElementById("emptyState");
+    const searchInput = document.getElementById("searchInput");
+    const tabs = Array.from(document.querySelectorAll(".tab"));
+
+    let activeFilter = "all";
+    let query = "";
+
+    function render() {
+      const q = query.trim().toLowerCase();
+      const filtered = PROJECTS.filter((p) => {
+        const matchesTab = activeFilter === "all" || p.categories.includes(activeFilter);
+        if (!matchesTab) return false;
+        if (!q) return true;
+        const haystack = [p.title, p.domain, p.description, p.proves, p.repo, ...p.stack].join(" ").toLowerCase();
+        return haystack.includes(q);
+      });
+
+      grid.innerHTML = filtered.map((p) => {
+        const repoUrl = `https://github.com/alianisreyesr/${p.repo}`;
+        const caseStudyUrl = `${repoUrl}/blob/main/docs/CASE_STUDY.md`;
+        const secondaryBtn = p.secondaryDemoUrl
+          ? `<a class="btn" href="${p.secondaryDemoUrl}" target="_blank" rel="noopener">${p.secondaryDemoLabel} ↗</a>`
+          : "";
+        return `
+          <article class="card">
+            <a class="card-media" href="${p.demoUrl}" target="_blank" rel="noopener" aria-label="Open live demo of ${p.title}">
+              <img src="${p.image}" alt="${p.title} UI preview" loading="lazy" />
+              <div class="badge-row">
+                ${p.flagship ? '<span class="pill pill-flagship">★ Flagship</span>' : `<span class="pill pill-domain">${p.domain}</span>`}
+                <span class="pill pill-release">${p.release}</span>
+              </div>
+            </a>
+            <div class="card-body">
+              <div class="card-title-row">
+                <h2><a href="${repoUrl}" target="_blank" rel="noopener">${p.title}</a></h2>
+              </div>
+              <p class="card-desc">${p.description}</p>
+              <div class="proves"><strong>Engineering signal:</strong> ${p.proves}</div>
+              <div class="stack">
+                ${p.stack.map((s) => `<span class="tech">${s}</span>`).join("")}
+              </div>
+              <div class="card-actions">
+                <a class="btn btn-primary" href="${p.demoUrl}" target="_blank" rel="noopener">Launch Live Demo ↗</a>
+                ${secondaryBtn}
+                <a class="btn" href="${repoUrl}" target="_blank" rel="noopener">Source</a>
+                <a class="btn" href="${caseStudyUrl}" target="_blank" rel="noopener">Case Study</a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      emptyState.style.display = filtered.length ? "none" : "block";
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        tabs.forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        activeFilter = tab.dataset.filter;
+        render();
+      });
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      query = e.target.value;
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
